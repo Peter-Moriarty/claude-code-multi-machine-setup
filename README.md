@@ -15,7 +15,8 @@ This workflow solves that with a simple principle: **git repo as single source o
 - [x] CLAUDE.md Instructions
 - [x] Hooks
 - [x] MCP Servers
-- [x] Slash Commands
+- [x] Skills (Slash Commands)
+- [x] Auto-Memory (MEMORY.md)
 
 ## Prerequisites
 
@@ -75,17 +76,27 @@ your-project/
 │   ├── CLAUDE.md                    # Your project instructions
 │   ├── settings.json                # Project-level permissions
 │   └── skills/                      # Project-scoped skills
-│       └── my-skill/
-│           └── SKILL.md
+│       ├── machine-move/SKILL.md    # Pre-flight + new machine setup
+│       └── codex-review/SKILL.md    # Second-opinion code review
 ├── memory/                          # Canonical memory files
 │   ├── my-project-memory.md         # Main MEMORY.md content
 │   └── api-reference.md             # Topic files (loaded on-demand)
 ├── config-backup/
 │   └── global/
 │       └── settings.json            # Backup of ~/.claude/settings.json
-└── scripts/
-    ├── setup-memory.sh              # Create MEMORY.md symlinks
-    └── setup-mcp.sh                 # Install + register MCP servers
+├── scripts/
+│   ├── setup-memory.sh              # Create MEMORY.md symlinks
+│   ├── setup-mcp.sh                 # Install + register MCP servers
+│   ├── setup-subprojects.sh         # Clone/pull child repos (multi-project)
+│   └── pre-flight.sh               # Audit before switching machines
+├── hooks/
+│   ├── bq-log-prompt.sh            # Log user prompts to BigQuery
+│   ├── bq-log-response.sh          # Log assistant responses to BigQuery
+│   └── hooks.json                   # Hook config reference
+└── docs/
+    ├── claude-md-standard.md        # CLAUDE.md template for child projects
+    ├── debug-logging.md             # Chat webhook logging convention
+    └── session-start.md             # Session start protocol
 ```
 
 ### 2. Copy the setup scripts into your repo
@@ -329,6 +340,49 @@ git clone <repo> && cd <repo>
 cp config-backup/global/settings.json ~/.claude/settings.json
 claude                             # Launch + OAuth on first MCP use
 ```
+
+## Skills (Slash Commands)
+
+Reusable skills you can drop into your `.claude/skills/` directory. Each skill is a `SKILL.md` file that Claude Code loads as a slash command.
+
+### [Machine Move](skills/machine-move/SKILL.md)
+
+Pre-flight check before switching machines, or new-machine setup after cloning. Two modes:
+
+- **Sending**: Audits all repos for uncommitted/unpushed work, checks memory symlink portability, verifies credentials and MCP wrappers
+- **Receiving**: Runs prerequisites check, setup scripts, and environment verification on the new machine
+
+Usage: `/machine-move` (Claude will ask which mode, or infer from context)
+
+### [Codex Review](skills/codex-review/SKILL.md)
+
+Use OpenAI's Codex CLI as a second-opinion reviewer. Runs Codex headlessly to get independent analysis from a different AI model, then synthesizes findings with Claude's own assessment. Five modes:
+
+- **Code**: Review diffs, files, or branches
+- **Decision**: Stress-test an architectural or business decision
+- **Plan**: Critique an implementation plan before building
+- **Build**: Post-implementation audit
+- **Codebase**: General health check or targeted area review
+
+Requires: [Codex CLI](https://github.com/openai/codex) (`npm install -g @openai/codex`)
+
+Usage: `/codex-review code src/api/handler.py`
+
+## Docs (Reference Guides)
+
+Conventions and protocols you can adapt for your own setup.
+
+### [CLAUDE.md Standard](docs/claude-md-standard.md)
+
+Template and convention guide for writing CLAUDE.md files in multi-project setups. Defines the standard section order, what belongs in child vs parent instructions, and how to run mass updates across projects.
+
+### [Debug Logging](docs/debug-logging.md)
+
+Centralised debug logging convention using chat webhooks (Google Chat, Slack, Discord). One-line summaries posted from sync jobs, crons, and automated processes. Includes ready-to-use snippets in Bash, PHP, JavaScript, Python, and Google Apps Script.
+
+### [Session Start Protocol](docs/session-start.md)
+
+Pattern for making Claude Code context-aware at the start of every conversation. Reads active task files before responding so Claude knows what you were working on last session. Includes the multi-project extension for orchestrator setups.
 
 ## Acknowledgements
 
