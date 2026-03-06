@@ -2,6 +2,8 @@
 
 > Keep Claude Code fully portable across multiple machines - config, memory, skills, hooks, and MCP servers - without iCloud, Dropbox, or any cloud sync tool.
 
+**Disclaimer**: This guide was born from a question in the [Dynamite Circle](https://www.dynamitecircle.com/) community about syncing Claude Code across machines. The system described here was built iteratively with Claude Code itself (yes, the tool documented its own setup). Some patterns draw from established open-source projects credited below. If you recognise something here that originated from your work and you'd like to be credited, please [open an issue](https://github.com/Peter-Moriarty/claude-code-multi-machine-setup/issues) or reach out.
+
 ## What It Does
 
 If you use Claude Code on more than one computer (desktop + laptop, home + office), you've probably hit the problem: your CLAUDE.md loads fine, but your memory, skills, hooks, and MCP servers are missing on the other machine. Syncing `~/.claude/` via iCloud or Dropbox causes conflicts because it's full of machine-specific state.
@@ -328,6 +330,27 @@ cp config-backup/global/settings.json ~/.claude/settings.json
 claude                             # Launch + OAuth on first MCP use
 ```
 
+## Acknowledgements
+
+This project wouldn't exist without the community and prior art that informed it:
+
+**Community**
+- [Taylor Pearson](https://taylorpearson.me/) and [Gael Breton](https://www.authorityhacker.com/) - whose question about multi-machine Claude Code sync in the [Dynamite Circle](https://www.dynamitecircle.com/) community kicked off the effort to document this properly
+- [David Yu](https://github.com/davidyu37) - created and maintains the [Dynamite Circle Builders](https://github.com/Dynamite-Circle-Builders) GitHub org and its shared skill/workflow repos
+
+**Prior Art**
+- [Trail of Bits - claude-code-config](https://github.com/trailofbits/claude-code-config) - pioneered the audit logging hook pattern for Claude Code
+- [disler - claude-code-hooks-mastery](https://github.com/disler/claude-code-hooks-mastery) - comprehensive documentation of all Claude Code hook events
+- [Berglas](https://github.com/GoogleCloudPlatform/berglas) (Google Cloud) and [Chamber](https://github.com/segmentio/chamber) (Segment) - the "fetch secrets from a secret manager and exec" wrapper pattern that inspired `gsm-env`
+- [Anthropic's Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) - the official documentation for hooks, auto-memory, MCP configuration, and CLAUDE.md
+
+**Tools**
+- Built with [Claude Code](https://claude.ai/claude-code) (Opus) - the system that documented its own setup
+
 ## Author
 
 Peter Moriarty - [itgenius.com](https://www.itgenius.com)
+
+## License
+
+MIT
