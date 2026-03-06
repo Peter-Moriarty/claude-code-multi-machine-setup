@@ -1,0 +1,33 @@
+{
+  "_comment": "Add these to your ~/.claude/settings.json under 'hooks'. Combine with any existing hooks you have.",
+
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "_comment": "Auto-commit: commits all file changes after every Claude turn (local only, no push)",
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git add -A && git diff-index --quiet HEAD || git commit -m \"wip\" 2>/dev/null || true"
+          },
+          {
+            "_comment": "BigQuery logger: logs assistant responses (optional, requires bq CLI)",
+            "type": "command",
+            "command": "~/.claude/hooks/bq-log-response.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "_comment": "BigQuery logger: logs user prompts (optional, requires bq CLI)",
+            "type": "command",
+            "command": "~/.claude/hooks/bq-log-prompt.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
