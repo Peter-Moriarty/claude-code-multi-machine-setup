@@ -335,8 +335,7 @@ claude                             # Launch + OAuth on first MCP use
 This project wouldn't exist without the community and prior art that informed it:
 
 **Community**
-- [Taylor Pearson](https://taylorpearson.me/) and [Gael Breton](https://www.authorityhacker.com/) - whose question about multi-machine Claude Code sync in the [Dynamite Circle](https://www.dynamitecircle.com/) community kicked off the effort to document this properly
-- [David Yu](https://github.com/davidyu37) - created and maintains the [Dynamite Circle Builders](https://github.com/Dynamite-Circle-Builders) GitHub org and its shared skill/workflow repos
+- [Taylor Pearson](https://taylorpearson.me/) and [Gael Breton](https://www.authorityhacker.com/) - conversations about their Claude Code projects and strategies in the [Dynamite Circle](https://www.dynamitecircle.com/) community were instrumental to the formation of this system
 
 **Prior Art**
 - [Trail of Bits - claude-code-config](https://github.com/trailofbits/claude-code-config) - pioneered the audit logging hook pattern for Claude Code
